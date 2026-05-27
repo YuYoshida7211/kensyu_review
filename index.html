@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>勤怠管理アプリ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="app-header">
+        <h1 class="app-title">勤怠管理</h1>
+        <p class="app-date" id="appDate"></p>
+      </header>
+
+      <section class="card status-card">
+        <h2 class="card__title">本日の勤務状況</h2>
+        <div class="status-badge-wrap">
+          <span class="status-badge" id="statusBadge">未出勤</span>
+        </div>
+        <div class="time-grid">
+          <div class="time-item">
+            <span class="time-item__label">出勤</span>
+            <span class="time-item__value" id="clockInTime">--:--</span>
+          </div>
+          <div class="time-item">
+            <span class="time-item__label">退勤</span>
+            <span class="time-item__value" id="clockOutTime">--:--</span>
+          </div>
+          <div class="time-item">
+            <span class="time-item__label">勤務時間</span>
+            <span class="time-item__value" id="workDuration">--</span>
+          </div>
+          <div class="time-item">
+            <span class="time-item__label">休憩時間</span>
+            <span class="time-item__value" id="breakDuration">--</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card actions-card">
+        <h2 class="card__title">打刻</h2>
+        <div class="actions-grid">
+          <button id="btnClockIn" class="btn btn--clockin">出勤</button>
+          <button id="btnClockOut" class="btn btn--clockout" disabled>退勤</button>
+          <button id="btnBreakStart" class="btn btn--break" disabled>休憩開始</button>
+          <button id="btnBreakEnd" class="btn btn--break" disabled>休憩終了</button>
+        </div>
+      </section>
+
+      <section class="card history-card">
+        <h2 class="card__title">本日の打刻履歴</h2>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

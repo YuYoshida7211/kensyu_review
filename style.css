@@ -1,0 +1,251 @@
+/* ===== リセット・ベース ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #f0f2f5;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text-primary: #1a202c;
+  --color-text-secondary: #718096;
+  --color-shadow: rgba(0, 0, 0, 0.06);
+
+  --color-clockin: #38a169;
+  --color-clockin-hover: #2f855a;
+  --color-clockout: #3182ce;
+  --color-clockout-hover: #2b6cb0;
+  --color-break: #d69e2e;
+  --color-break-hover: #b7791f;
+
+  --status-not-started-bg: #e2e8f0;
+  --status-not-started-text: #4a5568;
+  --status-working-bg: #c6f6d5;
+  --status-working-text: #276749;
+  --status-on-break-bg: #fefcbf;
+  --status-on-break-text: #744210;
+  --status-finished-bg: #bee3f8;
+  --status-finished-text: #2a4365;
+
+  --radius: 8px;
+  --radius-sm: 4px;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== レイアウト ===== */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== ヘッダー ===== */
+.app-header {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.app-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 0.05em;
+}
+
+.app-date {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ===== カード共通 ===== */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 1px 4px var(--color-shadow);
+}
+
+.card__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+/* ===== ステータス ===== */
+.status-badge-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.status-badge--not_started {
+  background-color: var(--status-not-started-bg);
+  color: var(--status-not-started-text);
+}
+
+.status-badge--working {
+  background-color: var(--status-working-bg);
+  color: var(--status-working-text);
+}
+
+.status-badge--on_break {
+  background-color: var(--status-on-break-bg);
+  color: var(--status-on-break-text);
+}
+
+.status-badge--finished {
+  background-color: var(--status-finished-bg);
+  color: var(--status-finished-text);
+}
+
+/* ===== 時刻グリッド ===== */
+.time-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.time-item {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.time-item__label {
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.time-item__value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== アクションボタン ===== */
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  padding: 12px 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.15s;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):hover {
+  opacity: 0.88;
+}
+
+.btn--clockin {
+  background-color: var(--color-clockin);
+}
+
+.btn--clockout {
+  background-color: var(--color-clockout);
+}
+
+.btn--break {
+  background-color: var(--color-break);
+}
+
+/* ===== 打刻履歴 ===== */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-empty {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 16px 0;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid transparent;
+  background-color: var(--color-bg);
+}
+
+.history-item--clock_in {
+  border-left-color: var(--color-clockin);
+}
+
+.history-item--clock_out {
+  border-left-color: var(--color-clockout);
+}
+
+.history-item--break_start,
+.history-item--break_end {
+  border-left-color: var(--color-break);
+}
+
+.history-item__type {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.history-item__time {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
