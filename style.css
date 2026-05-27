@@ -249,3 +249,20 @@ body {
   color: var(--color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
+
+/* 削除ボタン */
+.del-btn {
+  padding: 4px 10px;
+  background-color: #e53e3e;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  margin-left: auto;
+}
+
+.del-btn:hover {
+  background-color: #c53030;
+  opacity: 1;
+}
