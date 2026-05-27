@@ -178,7 +178,7 @@ function calculateWorkSummary(dayRecord) {
 function updateUI(dayRecord) {
   updateStatusDisplay(dayRecord);
   updateButtonStates(dayRecord.status);
-  renderHistory(dayRecord.records);
+  renderHistoryWithDelete(dayRecord.records);
 }
 
 function updateStatusDisplay(dayRecord) {
@@ -204,7 +204,7 @@ function updateButtonStates(status) {
   document.getElementById('btnBreakEnd').disabled = status !== STATUS.ON_BREAK;
 }
 
-function renderHistory(records) {
+function renderHistoryWithDelete(records) {
   const container = document.getElementById('historyList');
 
   if (records.length === 0) {
@@ -212,16 +212,37 @@ function renderHistory(records) {
     return;
   }
 
-  container.innerHTML = records.map(createHistoryItemHTML).join('');
-}
-
-function createHistoryItemHTML(record) {
-  return `
+  container.innerHTML = records
+    .map(
+      (record, i) => `
     <div class="history-item history-item--${record.type}">
       <span class="history-item__type">${RECORD_TYPE_LABEL[record.type]}</span>
       <span class="history-item__time">${formatDisplayTime(record.time)}</span>
+      <button class="del-btn" data-index="${i}">×</button>
     </div>
-  `.trim();
+  `.trim()
+    )
+    .join('');
+
+  const buttons = container.querySelectorAll('.del-btn');
+  buttons.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      deleteRecord(i);
+    });
+  });
+}
+
+function deleteRecord(index) {
+  var data = loadData();
+  var x = data.today;
+
+  console.log('削除実行:', index);
+
+  x.records.splice(index, 1);
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+  renderHistoryWithDelete(x.records);
 }
 
 // ===== 打刻処理 =====
