@@ -204,8 +204,6 @@ function updateButtonStates(status) {
   document.getElementById('btnBreakEnd').disabled = status !== STATUS.ON_BREAK;
 }
 
-// 問題: renderHistory とほぼ同じ処理が重複している
-// 問題: 各ボタンに個別のイベントリスナーを追加している（イベント委譲を使っていない）
 function renderHistoryWithDelete(records) {
   const container = document.getElementById('historyList');
 
@@ -234,14 +232,6 @@ function renderHistoryWithDelete(records) {
   });
 }
 
-// 問題: 変数名 x が何を表すか不明（todayRecord 等にすべき）
-// 問題: console.log が残っている
-// 問題: 削除前に確認ダイアログを出していない
-// 問題: localStorage.setItem を直接呼び出し、例外処理がない（saveData を使っていない）
-// 問題: 削除後にステータス・時刻表示が更新されない（renderHistoryWithDelete のみ呼び出し）
-// 問題: data.today.status が records の内容に基づいて再計算されていない
-// 問題: どのレコードを削除しても制限がなく、不正な状態になる可能性がある
-//       （例: break_start だけ削除して break_end が残る、clock_in を削除して status が working のままになる）
 function deleteRecord(index) {
   var data = loadData();
   var x = data.today;
